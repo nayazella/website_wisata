@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Modal - SWABI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c786c;
+            --secondary: #ff9a3c;
+            --accent: #004445;
+            --light: #f8f5f2;
+            --dark: #333;
+            --gray: #6c757d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-modal {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .auth-modal-header {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+        }
+
+        .auth-modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .auth-modal-body {
+            padding: 30px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+
+        .auth-tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 8px 8px 0 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .auth-tab-btn:hover {
+            color: var(--primary);
+            background: rgba(44, 120, 108, 0.05);
+        }
+
+        .auth-tab-btn.active {
+            color: var(--primary);
+        }
+
+        .auth-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .auth-tab-content {
+            display: none;
+        }
+
+        .auth-tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .auth-message.show {
+            display: flex;
+        }
+
+        .auth-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .auth-message.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .auth-form .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .auth-form .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .auth-form .form-input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .auth-form .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 120, 108, 0.1);
+        }
+
+        .auth-form .form-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .auth-form .form-input:focus + .form-icon {
+            color: var(--primary);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-auth-submit {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .btn-auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 120, 108, 0.4);
+        }
+
+        .btn-auth-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-loading {
+            display: none;
+        }
+
+        .demo-credentials {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.85rem;
+        }
+
+        .demo-credentials h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-credentials ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .demo-credentials li {
+            padding: 3px 0;
+            color: var(--dark);
+        }
+
+        .demo-credentials strong {
+            color: var(--primary);
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--light);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-modal {
+                max-width: 100%;
+            }
+            
+            .auth-modal-body {
+                padding: 20px;
+            }
+            
+            .auth-tabs {
+                justify-content: center;
+            }
+            
+            .auth-tab-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-modal">
+        <div class="auth-modal-header">
+            <h2 id="authModalTitle">Masuk ke SWABI</h2>
+        </div>
+        
+        <div class="auth-modal-body">
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" data-tab="login">Masuk</button>
+                <button class="auth-tab-btn" data-tab="register">Daftar</button>
+            </div>
+            
+            <!-- Messages -->
+            <div id="authMessage" class="auth-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="authMessageText"></span>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope form-icon"></i>
+                            <input type="email" id="loginEmail" name="email" class="form-input" placeholder="email@contoh.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="loginPassword" name="password" class="form-input" placeholder="Masukkan password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="#" class="forgot-password">Lupa password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth-submit">
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Masuk
+                        </span>
+                        <div class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Memproses...
+                        </div>
+                    </button>
+                    
+                    <!-- Demo Credentials -->
+                    <div class="demo-credentials">
+                        <h4><i class="fas fa-info-circle"></i> Demo Login:</h4>
+                        <ul>
+                            <li><strong>Admin:</strong> admin@swabi.com / password123</li>
+                            <li><strong>User:</strong> user@swabi.com / password123</li>
+                        </ul>
+                    </div>
+                </form>
+                
+                <div class="auth-footer">
+                    Belum punya akun? <a href="#" id="switchToRegister">Daftar di sini</a>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName" class="form-label">Nama Lengkap</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user form-icon"></i>
+                            <input type="text" id="registerName" name="name" class="form-input" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope form-icon"></i>
+                            <input type="email" id="registerEmail" name="email" class="form-input" placeholder="email@contoh.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="registerPassword" name="password" class="form-input" placeholder="Minimal 6 karakter" required>
+                            <button type="button" class="password-toggle" data-target="registerPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Konfirmasi Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="confirmPassword" name="confirm_password" class="form-input" placeholder="Ulangi password" required>
+                            <button type="button" class="password-toggle" data-target="confirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="terms" id="terms" required>
+                            <span>Saya setuju dengan <a href="#" style="color: var(--primary);">Syarat & Ketentuan</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth-submit">
+                        <span class="btn-text">
+                            <i class="fas fa-user-plus"></i>
+                            Daftar Sekarang
+                        </span>
+                        <div class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Memproses...
+                        </div>
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    Sudah punya akun? <a href="#" id="switchToLogin">Masuk di sini</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const authTabBtns = document.querySelectorAll('.auth-tab-btn');
+            const authTabContents = document.querySelectorAll('.auth-tab-content');
+            const switchToRegister = document.getElementById('switchToRegister');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const authModalTitle = document.getElementById('authModalTitle');
+            
+            // Tab Switching
+            authTabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchAuthTab(tabId);
+                });
+            });
+            
+            // Switch to register tab
+            if (switchToRegister) {
+                switchToRegister.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchAuthTab('register');
+                });
+            }
+            
+            // Switch to login tab
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchAuthTab('login');
+                });
+            }
+            
+            // Password toggle
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+            
+            // Form submissions
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
+            
+            if (registerForm) {
+                registerForm.addEventListener('submit', handleRegister);
+            }
+            
+            // Functions
+            function switchAuthTab(tabId) {
+                // Update active tab button
+                authTabBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-tab') === tabId) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show active tab content
+                authTabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId + 'Tab') {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Update modal title
+                authModalTitle.textContent = tabId === 'login' ? 'Masuk ke SWABI' : 'Daftar Akun Baru';
+                
+                hideAuthMessage();
+            }
+            
+            function showAuthMessage(message, type = 'error') {
+                const msgDiv = document.getElementById('authMessage');
+                const msgText = document.getElementById('authMessageText');
+                
+                msgDiv.className = `auth-message ${type}`;
+                msgText.textContent = message;
+                msgDiv.classList.add('show');
+                
+                setTimeout(() => {
+                    msgDiv.classList.remove('show');
+                }, 5000);
+            }
+            
+            function hideAuthMessage() {
+                document.getElementById('authMessage').classList.remove('show');
+            }
+            
+            function toggleLoading(formId, isLoading) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+                
+                const submitBtn = form.querySelector('.btn-auth-submit');
+                const btnText = submitBtn.querySelector('.btn-text');
+                const btnLoading = submitBtn.querySelector('.btn-loading');
+                
+                if (isLoading) {
+                    btnText.style.display = 'none';
+                    btnLoading.style.display = 'flex';
+                    submitBtn.disabled = true;
+                } else {
+                    btnText.style.display = 'flex';
+                    btnLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            }
+            
+            async function handleLogin(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                const remember = document.getElementById('remember').checked;
+                
+                // Validation
+                if (!email || !password) {
+                    showAuthMessage('Email dan password harus diisi');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    showAuthMessage('Format email tidak valid');
+                    return;
+                }
+                
+                toggleLoading('loginForm', true);
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Demo credentials
+                    let userData = null;
+                    
+                    if (email === 'admin@swabi.com' && password === 'password123') {
+                        userData = {
+                            id: 1,
+                            name: 'Admin SWABI',
+                            email: email,
+                            role: 'admin',
+                            avatar: 'A'
+                        };
+                    } else if (email === 'user@swabi.com' && password === 'password123') {
+                        userData = {
+                            id: 2,
+                            name: 'User Demo',
+                            email: email,
+                            role: 'user',
+                            avatar: 'U'
+                        };
+                    }
+                    
+                    if (userData) {
+                        // Save to localStorage (for demo)
+                        localStorage.setItem('swabi_user', JSON.stringify(userData));
+                        if (remember) {
+                            localStorage.setItem('swabi_remember', 'true');
+                        }
+                        
+                        showAuthMessage('Login berhasil!', 'success');
+                        
+                        // Redirect based on role
+                        setTimeout(() => {
+                            if (userData.role === 'admin') {
+                                window.location.href = 'dashboard/admin/index.html';
+                            } else {
+                                window.location.href = 'dashboard/user/index.html';
+                            }
+                        }, 1500);
+                    } else {
+                        showAuthMessage('Email atau password salah');
+                    }
+                    
+                    toggleLoading('loginForm', false);
+                }, 1500);
+            }
+            
+            async function handleRegister(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('registerName').value.trim();
+                const email = document.getElementById('registerEmail').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const terms = document.getElementById('terms').checked;
+                
+                // Validation
+                if (!name || !email || !password || !confirmPassword) {
+                    showAuthMessage('Semua field harus diisi');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    showAuthMessage('Format email tidak valid');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showAuthMessage('Password minimal 6 karakter');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showAuthMessage('Password tidak cocok');
+                    return;
+                }
+                
+                if (!terms) {
+                    showAuthMessage('Anda harus menyetujui Syarat & Ketentuan');
+                    return;
+                }
+                
+                toggleLoading('registerForm', true);
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Check if email exists (demo)
+                    const existingUsers = ['admin@swabi.com', 'user@swabi.com'];
+                    if (existingUsers.includes(email)) {
+                        showAuthMessage('Email sudah terdaftar');
+                        toggleLoading('registerForm', false);
+                        return;
+                    }
+                    
+                    // Create user data
+                    const userData = {
+                        id: Date.now(),
+                        name: name,
+                        email: email,
+                        role: 'user',
+                        avatar: name.charAt(0).toUpperCase()
+                    };
+                    
+                    // Save to localStorage
+                    localStorage.setItem('swabi_user', JSON.stringify(userData));
+                    
+                    showAuthMessage('Registrasi berhasil! Anda telah login.', 'success');
+                    
+                    // Redirect to user dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard/user/index.html';
+                    }, 1500);
+                    
+                    toggleLoading('registerForm', false);
+                }, 1500);
+            }
+            
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Check URL parameter for tab
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            if (tabParam === 'register') {
+                switchAuthTab('register');
+            }
+        });
+    </script>
+</body>
+</html>

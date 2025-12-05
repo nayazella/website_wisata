@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWABI - Wisata Bima & Sumbawa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-compass"></i>
+            <span>SWABI</span>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#beranda" class="nav-link active">Beranda</a>
+            <a href="#wisata" class="nav-link">Wisata Populer</a>
+            <a href="#layanan" class="nav-link">Layanan</a>
+            <a href="#kontak" class="nav-link">Kontak</a>
+            
+            <!-- Login Button (visible when not logged in) -->
+            <div class="nav-auth" id="navAuth">
+                <a href="#" class="btn-login" id="loginTrigger">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Daftar/Masuk
+                </a>
+            </div>
+            
+            <!-- User Menu (visible when logged in) -->
+            <div class="nav-user" id="navUser" style="display: none;">
+                <button class="user-toggle" id="userToggle">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <span id="userName">Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="dashboard/user/user.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Keluar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Selamat Datang di <span class="highlight">SWABI</span></h1>
+            <p class="hero-subtitle">Portal Wisata Bima dan Sumbawa - Menjelajahi Keindahan Alam Nusa Tenggara Barat</p>
+        </div>
+    </section>
+
+    <!-- Wisata Populer -->
+    <section id="wisata" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Wisata Populer</h2>
+                <p class="section-subtitle">Destinasi Unggulan Bima dan Sumbawa</p>
+            </div>
+            
+            <div class="destinations-grid">
+                <!-- Pantai Lakey -->
+                <div class="destination-card" data-destination="lakey">
+                    <div class="card-image">
+                        <img src="pantai lakey.jpg" alt="Pantai Lakey">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="lakey">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pantai Lakey - Sumbawa</h3>
+                        <p>Surga peselancar dengan ombak terbaik dan pasir putih</p>
+                    </div>
+                </div>
+                
+                <!-- Pulau Kenawa -->
+                <div class="destination-card" data-destination="kenawa">
+                    <div class="card-image">
+                        <img src="pulau kenawa.jpg" alt="Pulau Kenawa">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="kenawa">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pulau Kenawa - Sumbawa</h3>
+                        <p>Pulau eksotis dengan padang savana dan laut biru</p>
+                    </div>
+                </div>
+                
+                <!-- Gunung Tambora -->
+                <div class="destination-card" data-destination="tambora">
+                    <div class="card-image">
+                        <img src="gunung tembora.jpg" alt="Gunung Tambora">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="tambora">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Gunung Tambora - Sumbawa</h3>
+                        <p>Gunung berapi bersejarah dengan kaldera megah</p>
+                    </div>
+                </div>
+
+                <!-- Pantai Pink -->
+                <div class="destination-card" data-destination="pink">
+                    <div class="card-image">
+                        <img src="pantai pink.jpg" alt="Pantai Pink">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="pink">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pantai Pink - Bima</h3>
+                        <p>Keunikan pantai berpasir pink yang langka</p>
+                    </div>
+                </div>
+
+                <!-- Pulau Satonda -->
+                <div class="destination-card" data-destination="satonda">
+                    <div class="card-image">
+                        <img src="pulau satonda.jpg" alt="Pulau Satonda">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="satonda">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pulau Satonda - Sumbawa</h3>
+                        <p>Danau air asin di tengah pulau dengan pemandangan menakjubkan</p>
+                    </div>
+                </div>
+
+                <!-- Air Terjun Oi Marai -->
+                <div class="destination-card" data-destination="marai">
+                    <div class="card-image">
+                        <img src="wisata 3.jpg" alt="Air Terjun Oi Marai">
+                        <div class="card-overlay">
+                            <button class="detail-btn" data-destination="marai">
+                                <i class="fas fa-info-circle"></i>
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Air Terjun Oi Marai - Bima</h3>
+                        <p>Air terjun eksotis tersembunyi di hutan Bima</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Layanan Kami</h2>
+                <p class="section-subtitle">Dukungan lengkap untuk perjalanan wisata Anda</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Transportasi</h3>
+                    <p>Penyewaan kendaraan dan transportasi wisata dengan driver berpengalaman</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Pemandu Wisata</h3>
+                    <p>Pemandu lokal berpengalaman yang memahami budaya dan keunikan daerah</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Akomodasi</h3>
+                    <p>Rekomendasi penginapan terbaik dengan harga kompetitif</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Kuliner</h3>
+                    <p>Tur kuliner untuk menikmati makanan khas Bima dan Sumbawa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-subtitle">Kami siap membantu merencanakan perjalanan wisata Anda</p>
+            </div>
+
+            <div class="contact-content">
+                <!-- Brand & Info Section -->
+                <div class="contact-brand-side">
+                    <div class="brand-logo">
+                        <i class="fas fa-compass"></i>
+                        <span>SWABI</span>
+                    </div>
+                    
+                    <div class="brand-message">
+                        <h3>Jelajahi Keindahan Bima & Sumbawa Bersama Kami</h3>
+                        <p class="brand-description">
+                            SWABI adalah platform terpercaya untuk merencanakan perjalanan wisata Anda 
+                            di Bima dan Sumbawa. Dengan pengalaman lebih dari 5 tahun, kami telah 
+                            membantu ribuan traveler menemukan keindahan tersembunyi Nusa Tenggara Barat.
+                        </p>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span class="info-label">Telepon</span>
+                                <span class="info-value">+62 812-3456-7890</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span class="info-label">Email</span>
+                                <span class="info-value">info@swabi.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span class="info-label">Alamat</span>
+                                <span class="info-value">Bima, Nusa Tenggara Barat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Section -->
+                <div class="contact-form-side">
+                    <h3>Kirim Pesan</h3>
+                    <p class="form-description">Isi form berikut dan kami akan menghubungi Anda dalam 24 jam</p>
+                    
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nama Lengkap</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user form-icon"></i>
+                                    <input type="text" id="name" name="name" class="form-input" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Alamat Email</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope form-icon"></i>
+                                    <input type="email" id="email" name="email" class="form-input" placeholder="email@contoh.com" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Nomor Telepon</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone form-icon"></i>
+                                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+62 812-3456-7890">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subjek Pesan</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-tag form-icon"></i>
+                                    <select id="subject" name="subject" class="form-input" required>
+                                        <option value="">Pilih subjek...</option>
+                                        <option value="pemandu">Pemandu Wisata</option>
+                                        <option value="transportasi">Transportasi</option>
+                                        <option value="akomodasi">Akomodasi</option>
+                                        <option value="paket">Paket Wisata</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="message" class="form-label">Pesan Detail</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-comment form-icon textarea-icon"></i>
+                                <textarea id="message" name="message" class="form-input textarea" rows="5" placeholder="Ceritakan rencana perjalanan Anda, jumlah orang, durasi, budget, dan preferensi khusus..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary btn-full btn-submit">
+                                <span class="btn-text">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Kirim Pesan
+                                </span>
+                                <div class="btn-loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Mengirim...
+                                </div>
+                            </button>
+                            <p class="form-note">
+                                <i class="fas fa-shield-alt"></i>
+                                Data Anda aman dan tidak akan dibagikan kepada pihak lain
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-compass"></i>
+                        <span>SWABI</span>
+                    </div>
+                    <p class="footer-description">
+                        Portal Wisata Bima dan Sumbawa - Menghubungkan Anda dengan keindahan alam Nusa Tenggara Barat yang menakjubkan.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>
+                        <i class="fas fa-bars"></i>
+                        Menu Utama
+                    </h4>
+                    <ul class="footer-links">
+                        <li><a href="#beranda"><i class="fas fa-home"></i> Beranda</a></li>
+                        <li><a href="#wisata"><i class="fas fa-mountain"></i> Wisata Populer</a></li>
+                        <li><a href="#layanan"><i class="fas fa-concierge-bell"></i> Layanan</a></li>
+                        <li><a href="#kontak"><i class="fas fa-phone"></i> Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>
+                        <i class="fas fa-map-marked-alt"></i>
+                        Destinasi
+                    </h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-umbrella-beach"></i> Wisata Bima</a></li>
+                        <li><a href="#"><i class="fas fa-water"></i> Wisata Sumbawa</a></li>
+                        <li><a href="#"><i class="fas fa-sun"></i> Pantai</a></li>
+                        <li><a href="#"><i class="fas fa-mountain"></i> Gunung</a></li>
+                    </ul>
+                </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <i class="far fa-copyright"></i>
+                    2024 SWABI. All rights reserved. | Developed with <i class="fas fa-heart" style="color: #ff9a3c;"></i> for Tourism
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Wisata -->
+    <div id="destinationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detail Wisata</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <div class="info-section">
+                        <h3>Deskripsi</h3>
+                        <p id="modalDescription"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Fasilitas</h3>
+                        <ul id="modalFacilities"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3>Lokasi</h3>
+                        <p id="modalLocation"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Tips Wisata</h3>
+                        <p id="modalTips"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn">Tutup</button>
+                <button class="btn btn-primary" id="modalBookBtn">Pesan Sekarang</button>
+            </div>
+        </div>
+    </div>
+    <!-- Login/Register Modal -->
+<div id="authModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <div class="auth-modal-header">
+            <h2 id="authModalTitle">Masuk ke SWABI</h2>
+            <button class="auth-modal-close">&times;</button>
+        </div>
+        <div class="auth-modal-body">
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" data-tab="login">Masuk</button>
+                <button class="auth-tab-btn" data-tab="register">Daftar</button>
+            </div>
+            
+            <!-- Messages -->
+            <div id="authMessage" class="auth-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="authMessageText"></span>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope form-icon"></i>
+                            <input type="email" id="loginEmail" name="email" class="form-input" placeholder="email@contoh.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="loginPassword" name="password" class="form-input" placeholder="Masukkan password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="#" class="forgot-password">Lupa password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth-submit">
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Masuk
+                        </span>
+                        <div class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Memproses...
+                        </div>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName" class="form-label">Nama Lengkap</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user form-icon"></i>
+                            <input type="text" id="registerName" name="name" class="form-input" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope form-icon"></i>
+                            <input type="email" id="registerEmail" name="email" class="form-input" placeholder="email@contoh.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="registerPassword" name="password" class="form-input" placeholder="Minimal 6 karakter" required>
+                            <button type="button" class="password-toggle" data-target="registerPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Konfirmasi Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" id="confirmPassword" name="confirm_password" class="form-input" placeholder="Ulangi password" required>
+                            <button type="button" class="password-toggle" data-target="confirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="terms" id="terms" required>
+                            <span>Saya setuju dengan <a href="#" style="color: var(--primary);">Syarat & Ketentuan</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-auth-submit">
+                        <span class="btn-text">
+                            <i class="fas fa-user-plus"></i>
+                            Daftar Sekarang
+                        </span>
+                        <div class="btn-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Memproses...
+                        </div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
